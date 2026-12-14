@@ -6,17 +6,27 @@ import { useKey } from '../../hooks/useKeyboard'
 import { Button } from '../Button'
 import { useLockBodyScroll } from '../../hooks/useBodyScrollLock'
 
-import { ModalContent, TopBar, Backdrop } from './Modal.styles'
+import { ModalContent, TopBar, BottomBar, Backdrop } from './Modal.styles'
+import type { ModalSize, ModalVariant } from './Modal.styles'
 
 type ModalProps = {
   isOpen: boolean
   onClose: () => void
+  /** Size of the modal. `half` is half the width and height of the default modal. */
+  size?: ModalSize
+  /** Color variant of the modal panel. */
+  variant?: ModalVariant
+  /** Shows a Cancel button at the bottom-left that closes the modal, same as the close icon. */
+  showCancelButton?: boolean
 }
 
 export const Modal: React.FC<React.PropsWithChildren<ModalProps>> = ({
   children,
   isOpen,
   onClose,
+  size = 'default',
+  variant = 'default',
+  showCancelButton = false,
 }) => {
   useKey('escape', onClose)
   useLockBodyScroll(isOpen)
@@ -32,7 +42,7 @@ export const Modal: React.FC<React.PropsWithChildren<ModalProps>> = ({
         unmountOnExit
         nodeRef={contentRef}
       >
-        <ModalContent data-testid="modal" ref={contentRef}>
+        <ModalContent data-testid="modal" ref={contentRef} $size={size} $variant={variant}>
           <TopBar>
             <Button
               data-testid="modal-close-btn"
@@ -45,6 +55,13 @@ export const Modal: React.FC<React.PropsWithChildren<ModalProps>> = ({
             />
           </TopBar>
           {children}
+          {showCancelButton && (
+            <BottomBar>
+              <Button data-testid="modal-cancel-btn" onClick={onClose}>
+                Cancel
+              </Button>
+            </BottomBar>
+          )}
         </ModalContent>
       </CSSTransition>
 
