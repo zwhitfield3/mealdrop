@@ -8,10 +8,10 @@ import appStoreBanner from '../../assets/images/appstore-banner.png'
 
 const FooterContainer = styled.div(
   ({ theme: { color } }) => css`
-    min-height: 450px;
+    min-height: 260px;
     color: ${color.white};
     background: ${color.footerBackground};
-    padding: 2rem 0;
+    padding: 0;
 
     hr {
       color: ${color.white};
