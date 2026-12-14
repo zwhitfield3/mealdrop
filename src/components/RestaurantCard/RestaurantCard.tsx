@@ -51,7 +51,6 @@ const NewTag = styled.span(
     position: absolute;
     padding: 8px;
     background: ${color.newRestaurantTag};
-    color: ${color.white};
     display: inline-block;
     top: 0.5rem;
     left: 0.5rem;
@@ -87,7 +86,7 @@ const ImageContainer = styled.div`
   display: flex;
 `
 const RestaurantImage = styled.img<{ $isClosed: boolean }>`
-  height: 140px;
+  height: 200px;
   width: 100%;
   border-radius: 8px 8px 0px 0px;
   object-fit: cover;
@@ -176,7 +175,7 @@ export const RestaurantCard = ({
             <Body type="span">This restaurant is closed.</Body>
           </Closed>
         )}
-        <RestaurantImage $isClosed={isClosed} loading="lazy" src={photoUrl} />
+        <RestaurantImage $isClosed={isClosed} loading="lazy" src={photoUrl} alt={name} />
       </ImageContainer>
       <StyledContent>
         <StyledHeading level={2}>{name}</StyledHeading>
