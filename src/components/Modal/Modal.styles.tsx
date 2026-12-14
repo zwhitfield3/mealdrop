@@ -43,35 +43,62 @@ const desktopAnimation = css`
   }
 `
 
-export const ModalContent = styled.div(
-  ({ theme: { color, borderRadius } }) => css`
-    background-color: ${color.overlayBackground};
-    border-top-left-radius: ${borderRadius.m};
-    border-top-right-radius: ${borderRadius.m};
-    position: fixed;
-    z-index: 99;
-    top: 50%;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    transform-origin: 'top center';
-    box-shadow: 0 28px 48px rgba(0, 0, 0, 0.4);
+export type ModalSize = 'default' | 'half'
+export type ModalVariant = 'default' | 'orange'
 
-    ${defaultAnimation}
-    @media ${breakpoints.M} {
-      width: 600px;
-      height: 272px;
+// Desktop dimensions per size. `half` is half the width and height of `default`.
+const desktopDimensions: Record<ModalSize, { width: number; height: number }> = {
+  default: { width: 600, height: 272 },
+  half: { width: 300, height: 136 },
+}
 
-      box-shadow: 0 28px 48px rgba(0, 0, 0, 0.4);
-      bottom: 0;
-      left: calc(50% - (600px / 2));
-      top: calc(50% - (272px / 2));
+// Mobile bottom-sheet insets per size. `half` is half the width and height of `default`.
+const mobileInsets: Record<ModalSize, { top: string; side: string }> = {
+  default: { top: '50%', side: '0' },
+  half: { top: '75%', side: '25%' },
+}
+
+type ModalContentProps = {
+  $size: ModalSize
+  $variant: ModalVariant
+}
+
+export const ModalContent = styled.div<ModalContentProps>(
+  ({ $size, $variant, theme: { color, borderRadius } }) => {
+    const { width, height } = desktopDimensions[$size]
+    const { top, side } = mobileInsets[$size]
+
+    return css`
+      background-color: ${
+        $variant === 'orange' ? color.overlayBackgroundOrange : color.overlayBackground
+      };
+      border-top-left-radius: ${borderRadius.m};
+      border-top-right-radius: ${borderRadius.m};
       position: fixed;
-      border-radius: ${borderRadius.m};
+      z-index: 99;
+      top: ${top};
+      right: ${side};
+      bottom: 0;
+      left: ${side};
+      transform-origin: 'top center';
+      box-shadow: 0 28px 48px rgba(0, 0, 0, 0.4);
 
-      ${desktopAnimation}
-    }
-  `
+      ${defaultAnimation}
+      @media ${breakpoints.M} {
+        width: ${width}px;
+        height: ${height}px;
+
+        box-shadow: 0 28px 48px rgba(0, 0, 0, 0.4);
+        bottom: 0;
+        left: calc(50% - (${width}px / 2));
+        top: calc(50% - (${height}px / 2));
+        position: fixed;
+        border-radius: ${borderRadius.m};
+
+        ${desktopAnimation}
+      }
+    `
+  }
 )
 
 export const Backdrop = styled.div`
@@ -103,4 +130,10 @@ export const TopBar = styled.div`
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
+`
+
+export const BottomBar = styled.div`
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
 `

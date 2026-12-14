@@ -4,6 +4,7 @@ import { expect, fn, waitFor } from 'storybook/test'
 
 import { Button } from '../Button'
 import { Body } from '../typography'
+import { breakpoints } from '../../styles/breakpoints'
 
 import { Modal } from './Modal'
 
@@ -36,7 +37,7 @@ const meta = {
     */
     onClose: fn(),
   },
-  render: () => {
+  render: (args) => {
     const [isOpen, setIsOpen] = useState(false)
     const openModal = () => setIsOpen(true)
     const closeModal = () => setIsOpen(false)
@@ -50,12 +51,22 @@ const meta = {
         <Body>Press ESC to close modal or click on the close icon!</Body>
         <Button onClick={openModal}>Open modal</Button>
         <Modal
+          size={args.size}
+          variant={args.variant}
+          showCancelButton={args.showCancelButton}
           isOpen={isOpen}
           onClose={() => {
             closeModal()
           }}
         >
-          <Body style={{ padding: '1.5rem' }}>Some content here</Body>
+          <Body
+            style={
+              // The half-size modal is only 136px tall, so tighten the padding to keep the content clear of the Cancel button
+              args.size === 'half' ? { padding: '0.75rem 1rem', margin: 0 } : { padding: '1.5rem' }
+            }
+          >
+            Some content here
+          </Body>
         </Modal>
       </>
     )
@@ -95,5 +106,33 @@ export const ReopensFromButton: Story = {
     await waitFor(() => expect(canvas.queryByTestId('modal')).not.toBeInTheDocument())
     await userEvent.click(canvas.getByRole('button', { name: 'Open modal' }))
     await waitFor(() => expect(canvas.getByTestId('modal')).toBeVisible())
+  },
+}
+
+/** Half the width and height of the default modal, orange panel, Cancel button bottom-left. */
+export const HalfSizeOrange: Story = {
+  args: {
+    size: 'half',
+    variant: 'orange',
+    showCancelButton: true,
+  },
+  play: async ({ canvas }) => {
+    const modal = await canvas.findByTestId('modal')
+    await waitFor(() => expect(modal).toBeVisible())
+    await expect(canvas.getByRole('button', { name: 'Cancel' })).toBeVisible()
+    // On desktop the default modal is 600x272, so the half-size modal must be 300x136
+    if (window.matchMedia(breakpoints.M).matches) {
+      await expect(modal.offsetWidth).toBe(300)
+      await expect(modal.offsetHeight).toBe(136)
+    }
+  },
+}
+
+export const HalfSizeOrangeClosesWithCancel: Story = {
+  args: HalfSizeOrange.args,
+  play: async ({ canvas, userEvent }) => {
+    await waitFor(() => expect(canvas.getByTestId('modal')).toBeVisible())
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
+    await waitFor(() => expect(canvas.queryByTestId('modal')).not.toBeInTheDocument())
   },
 }

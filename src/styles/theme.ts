@@ -66,6 +66,10 @@ const baseColors = {
     dark4: '#6A8589',
     dark5: '#596f72',
   },
+  orange: {
+    base: '#F57C00',
+    dark1: '#B34700',
+  },
 }
 
 const spaceUnit = 1
@@ -148,6 +152,7 @@ const color = {
   stepsIndicatorOuterBar: baseColors.grey.light5,
   orderSummaryBackground: baseColors.white,
   overlayBackground: baseColors.white,
+  overlayBackgroundOrange: baseColors.orange.base,
   overlayHeader: baseColors.grey.light5,
   primaryText: baseColors.otherBlack,
   secondaryText: baseColors.grey.dark2,
@@ -212,6 +217,7 @@ export const darkTheme: DefaultTheme = {
     stepsIndicatorOuterBar: baseColors.grey.dark4,
     orderSummaryBackground: baseColors.grey.dark5,
     overlayBackground: baseColors.grey.dark5,
+    overlayBackgroundOrange: baseColors.orange.dark1,
     overlayHeader: baseColors.grey.dark4,
     primaryText: baseColors.white,
     reviewText: baseColors.blue.base,
