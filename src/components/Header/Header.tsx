@@ -105,6 +105,7 @@ const ThemeToggle = () => {
     <Button
       round
       clear
+      aria-label={`turn on ${darkMode.value ? 'light' : 'dark'} mode`}
       icon={darkMode.value ? 'moon' : 'sun'}
       onClick={darkMode.toggle}
     />
